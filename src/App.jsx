@@ -1,0 +1,68 @@
+import { Route, Routes } from 'react-router'
+import ProtectedRoute from './components/auth/ProtectedRoute';
+
+
+//paginas login y register
+import Door from './pages/auth/Entrada.jsx';
+import LoginUsuarios from './pages/auth/Register/register-usuarios.jsx';
+import RegisterEmpresa from './pages/auth/Register/Register-empresa.jsx';
+import IniciarSesion from './pages/auth/Login/sign-in.jsx';
+
+//paginas inventario
+import BuscadorProductos from './pages/inventario/buscadorProductos.jsx';
+
+
+//configuracion usuarios
+import DatosUsuarios from './pages/config-datos/usuarios.jsx';
+
+
+//layout
+import Layout from './layouts/layout.jsx';
+
+//configuracion empresa
+import DatosEmpresa from './pages/auth/afip/datosEmpresa.jsx';
+
+
+//pruebas
+import TestFacturacion from './pages/pruebas/TestFacturacion.jsx';
+import PuntosDeVentas from './pages/puntosDeVentas/puntosDeVentas.jsx';
+import CreateFacturas from './pages/facturas/facturas.jsx';
+import FacturacionPage from './pages/facturas/FacturacionPage.jsx';
+
+import { Link } from 'react-router';
+
+
+function App() {
+  return (
+    <Routes>
+      {/* --- RUTAS PÚBLICAS (Sin Sidebar/Layout) --- */}
+      <Route path="/" element={<Door />} />
+      <Route path="/login-usuarios" element={<IniciarSesion />} />
+      <Route path="/register-empresa" element={<RegisterEmpresa />} />
+      <Route path="/register-usuarios" element={<LoginUsuarios />} />
+
+      {/* --- RUTAS PRIVADAS (Protegidas) --- */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
+          {/* Facturación */}
+          <Route path="/prueba-numeracion" element={<TestFacturacion />} />
+          <Route path="/puntos-de-ventas" element={<PuntosDeVentas />} />
+          <Route path="/crear-factura" element={<CreateFacturas />} />
+          <Route path="/buscador-facturas" element={<FacturacionPage />} />
+
+          {/* Inventario */}
+          <Route path="/buscadorProductos" element={<BuscadorProductos />} />
+
+          {/* Configuración */}
+          <Route path="/datosUsuario" element={<DatosUsuarios />} />
+          <Route path="/DatosEmpresa" element={<DatosEmpresa />} />
+        </Route>
+      </Route>
+
+      {/* 404 */}
+      <Route path="*" element={<h1>404 Not Found</h1>} />
+    </Routes>
+  );
+}
+
+export default App;
